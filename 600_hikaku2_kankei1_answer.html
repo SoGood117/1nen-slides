@@ -211,6 +211,13 @@
             .slide-card { padding: 32px 20px; }
             .nav-btn { padding: 11px 24px; font-size: 0.95rem; }
         }
+        /* 関係詞：先行詞の下線と（ ）はタップで表示 */
+        .sentence u.ante { text-decoration: none; }
+        .sentence.show-struct u.ante { text-decoration: underline; text-decoration-color: #2563eb; text-decoration-thickness: 3px; text-underline-offset: 10px; }
+        .sentence.show-struct .rc::before { content: "("; color: #2563eb; font-weight: 700; margin-right: 2px; }
+        .sentence.show-struct .rc::after  { content: ")"; color: #2563eb; font-weight: 700; margin-left: 2px; }
+        .struct-btn { margin-top: 14px; background: #eef4ff; color: #1d4ed8; border: 2px solid #93b4f5; border-radius: 20px; padding: 7px 20px; font-size: 0.95rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+        .struct-btn.on { background: #2563eb; color: #fff; border-color: #2563eb; }
     </style>
 </head>
 <body>
@@ -247,15 +254,15 @@ const SLIDES = [
     { section:"比較（2） No.5", sentence:"This is <em>one of the most expensive restaurants</em> in town.", translation:"これは町で最も高価なレストランの1つです。",
       points:[{expr:"one of the 最上級 ＋ 複数名詞",meaning:"最も…な〜の1つ（名詞は複数形）"},{expr:"expensive",meaning:"高価な"}] },
     { type:'explain', section:"関係代名詞の基本", html:`<div style="display:flex;flex-direction:column;gap:11px;"><p style="text-align:center;font-size:1.0rem;font-weight:700;color:#1a2f4e;">関係代名詞は「名詞(先行詞)」に<b>説明の文</b>をくっつける</p><div style="background:#fff8f0;border-left:6px solid #f4900c;border-radius:8px;padding:10px 16px;"><div style="font-weight:700;color:#c85500;font-size:1.0rem;margin-bottom:2px;">① 主格 ― 後ろに「動詞」が続く</div><div style="font-size:1.08rem;color:#1a2f4e;">人 ＋ <span style='color:#c85500;font-weight:700;'>who</span> ／ もの ＋ <span style='color:#c85500;font-weight:700;'>which</span>　＋ 動詞 …</div><div style="font-size:0.9rem;color:#1a2f4e;margin-top:3px;">例 the boy <b style='color:#c85500;'>who</b> hit a home run<span style="color:#9ca3af;">（ホームランを打った少年　← No.1）</span></div></div><div style="background:#eef6ff;border-left:6px solid #3b82f6;border-radius:8px;padding:10px 16px;"><div style="font-weight:700;color:#1d4ed8;font-size:1.0rem;margin-bottom:2px;">② 目的格 ― 後ろに「主語＋動詞」が続く</div><div style="font-size:1.08rem;color:#1a2f4e;">人・もの ＋ <span style='color:#1d4ed8;font-weight:700;'>which / that</span>　＋ 主語 ＋ 動詞 …</div><div style="font-size:0.9rem;color:#1a2f4e;margin-top:3px;">例 the magazine <b style='color:#1d4ed8;'>which</b> you lent me<span style="color:#9ca3af;">（あなたが貸してくれた雑誌　← No.2）</span></div><div style="font-size:0.82rem;color:#6b7280;margin-top:2px;">※ 目的格の関係代名詞は <b>省略できる</b>（the magazine you lent me）</div></div><div style="background:#f0fdf4;border-left:6px solid #16a34a;border-radius:8px;padding:10px 16px;"><div style="font-weight:700;color:#15803d;font-size:1.0rem;margin-bottom:2px;">③ that がよく使われる形</div><div style="font-size:1.08rem;color:#1a2f4e;"><span style='color:#15803d;font-weight:700;'>all</span> ／ <span style='color:#15803d;font-weight:700;'>最上級</span> ／ the only など ＋ 名詞 ＋ <span style='color:#15803d;font-weight:700;'>that</span> …</div><div style="font-size:0.9rem;color:#1a2f4e;margin-top:3px;">例 the most interesting book <b style='color:#15803d;'>that</b> I have ever read<span style="color:#9ca3af;">（今までに読んだ最もおもしろい本　← No.4）</span></div><div style="font-size:0.82rem;color:#6b7280;margin-top:2px;">※ that は人にも、ものにも使える</div></div></div>` },
-    { section:"関係詞（1） No.1", sentence:"This is the boy <em>who</em> hit a home run.", translation:"こちらがホームランを打った少年です。",
+    { section:"関係詞（1） No.1", sentence:"This is <u class=\"ante\">the boy</u> <span class=\"rc\"><em>who</em> hit a home run</span>.", struct:true, translation:"こちらがホームランを打った少年です。",
       points:[{expr:"人 ＋ who ＋ 動詞",meaning:"〜する（した）人（主格）"},{expr:"hit a home run",meaning:"ホームランを打つ"}] },
-    { section:"関係詞（1） No.2", sentence:"The magazine <em>which</em> you <em>lent</em> me was interesting.", translation:"あなたが貸してくれた雑誌はおもしろかったです。",
+    { section:"関係詞（1） No.2", sentence:"<u class=\"ante\">The magazine</u> <span class=\"rc\"><em>which</em> you <em>lent</em> me</span> was interesting.", struct:true, translation:"あなたが貸してくれた雑誌はおもしろかったです。",
       points:[{expr:"もの ＋ which ＋ 主語 ＋ 動詞",meaning:"〜が…する（した）もの（目的格・省略可）"},{expr:"lend - lent - lent",meaning:"貸す"}] },
-    { section:"関係詞（1） No.3", sentence:"This is <em>all the money that</em> I <em>have with me</em>.", translation:"私が持ち合わせているお金はこれだけです。",
+    { section:"関係詞（1） No.3", sentence:"This is <u class=\"ante\"><em>all</em> the money</u> <span class=\"rc\"><em>that</em> I <em>have with me</em></span>.", struct:true, translation:"私が持ち合わせているお金はこれだけです。",
       points:[{expr:"all the 〜 that …",meaning:"…するすべての〜（all があると that）"},{expr:"have 〜 with me",meaning:"〜を持ち合わせている"}] },
-    { section:"関係詞（1） No.4", sentence:"This is the most interesting book <em>that</em> I have <em>ever</em> read.", translation:"これは私が今までに読んだ最もおもしろい本です。",
+    { section:"関係詞（1） No.4", sentence:"This is <u class=\"ante\">the most interesting book</u> <span class=\"rc\"><em>that</em> I have <em>ever</em> read</span>.", struct:true, translation:"これは私が今までに読んだ最もおもしろい本です。",
       points:[{expr:"最上級 ＋ 名詞 ＋ that I have ever 過去分詞",meaning:"今までに〜した中で最も…な（名詞）"}] },
-    { section:"関係詞（1） No.5", sentence:"He is one of the greatest scientists <em>that</em> Japan has ever <em>produced</em>.", translation:"彼は日本が生んだ最も偉大な科学者の1人です。",
+    { section:"関係詞（1） No.5", sentence:"He is one of <u class=\"ante\">the greatest scientists</u> <span class=\"rc\"><em>that</em> Japan has ever <em>produced</em></span>.", struct:true, translation:"彼は日本が生んだ最も偉大な科学者の1人です。",
       points:[{expr:"one of the 最上級 ＋ 複数名詞 ＋ that …",meaning:"…した中で最も〜な（名詞）の1人"},{expr:"produce",meaning:"生み出す、生む"}] },
     { type:'all' }
 ];
@@ -279,6 +286,8 @@ function render() {
     document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
 
     if (s.type === 'all') {
+        document.querySelectorAll('.struct-btn').forEach(b => b.remove());
+        document.getElementById('sentenceText').classList.remove('show-struct');
         document.getElementById('sectionTitle').textContent = '600 比較(2)／関係詞(1) 全文一覧';
         document.getElementById('slideCounter').textContent = `${current + 1} / ${SLIDES.length}`;
         document.getElementById('sentenceText').innerHTML = `
@@ -304,6 +313,8 @@ function render() {
     }
 
     if (s.type === 'explain') {
+        document.querySelectorAll('.struct-btn').forEach(b => b.remove());
+        document.getElementById('sentenceText').classList.remove('show-struct');
         document.getElementById('sectionTitle').textContent = `600 ${s.section}`;
         document.getElementById('slideCounter').textContent = `${current + 1} / ${SLIDES.length}`;
         document.getElementById('sentenceText').innerHTML = '';
@@ -314,6 +325,19 @@ function render() {
     document.getElementById('sectionTitle').textContent = `600 ${s.section}`;
     document.getElementById('slideCounter').textContent = `${current + 1} / ${SLIDES.length}`;
     document.getElementById('sentenceText').innerHTML = s.sentence;
+    document.getElementById('sentenceText').classList.remove('show-struct');
+    document.querySelectorAll('.struct-btn').forEach(b => b.remove());
+    if (s.struct) {
+        const btn = document.createElement('button');
+        btn.className = 'struct-btn';
+        btn.textContent = '先行詞と（ ）を表示';
+        btn.onclick = () => {
+            const on = document.getElementById('sentenceText').classList.toggle('show-struct');
+            btn.classList.toggle('on', on);
+            btn.textContent = on ? '先行詞と（ ）をかくす' : '先行詞と（ ）を表示';
+        };
+        document.querySelector('.sentence-area').appendChild(btn);
+    }
 
     document.getElementById('pointsArea').innerHTML = s.points.map(p => `
         <div class="point-box" onclick="this.classList.toggle('revealed'); this.querySelector('.point-meaning').classList.toggle('hidden');">
